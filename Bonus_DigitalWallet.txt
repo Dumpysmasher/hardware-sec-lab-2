@@ -1,0 +1,27 @@
+Implemented bonus wallet features:
+- Enclave initial balance: 1000
+- Transaction log maintained inside enclave memory
+- ECALLs implemented:
+	- ecall_wallet_deposit(int amount)
+	- ecall_wallet_pay(int amount)
+	- ecall_wallet_view_balance()
+	- ecall_wallet_view_transactions()
+- OCALL implemented:
+	- ocall_wallet_print(const char *message)
+- Untrusted app invokes all wallet ECALLs after RNG ECALL.
+
+Validation commands:
+- Build artifacts generated successfully in SIM mode:
+	- secure_rng
+	- enclave.so
+	- enclave.signed.so
+
+Runtime command:
+- LD_LIBRARY_PATH=/home/clanka/projects/hw_sec/labs/lab2/sgx_lab/linux-sgx/lib64:$LD_LIBRARY_PATH ./secure_rng
+
+Runtime result on this machine:
+- Illegal instruction (core dumped)
+
+Conclusion:
+- Bonus wallet implementation compiles and signs correctly.
+- Runtime demonstration is blocked by host execution environment.

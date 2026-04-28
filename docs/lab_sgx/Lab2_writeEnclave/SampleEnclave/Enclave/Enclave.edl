@@ -4,9 +4,13 @@ enclave {
 	trusted {
 		/* Define a secure ECALL to generate a random number */
 		public int ecall_gen_random_number();
+		public int ecall_wallet_deposit(int amount);
+		public int ecall_wallet_pay(int amount);
+		public void ecall_wallet_view_balance();
+		public void ecall_wallet_view_transactions();
 	};
 
 	untrusted {
-		/* You can define OCALLs here if needed */
+		void ocall_wallet_print([in, string] const char *message);
 	};
 };
