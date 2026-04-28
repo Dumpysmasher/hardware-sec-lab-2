@@ -1,0 +1,14 @@
+Hardware mode run not completed.
+
+Current blockers:
+1) Lab1_HelloEnclave source directory is missing in this workspace snapshot.
+2) Hardware mode additionally requires SGX-capable CPU, BIOS SGX enabled, and PSW/driver stack configured on host.
+
+What was validated in this workspace:
+- Lab2 SampleEnclave can be built and signed in SIM mode using locally built SGX components.
+
+Needed once Lab1 project + SGX hardware stack are available:
+cd Lab1_HelloEnclave
+make clean
+make
+./app

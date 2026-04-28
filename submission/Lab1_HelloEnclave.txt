@@ -1,0 +1,10 @@
+Lab1 hello enclave run not completed.
+
+Blockers:
+1) Lab1_HelloEnclave project directory is not present in this repository snapshot.
+2) Only Lab2 SampleEnclave is available under docs/lab_sgx/Lab2_writeEnclave.
+
+Expected commands once Lab1 files are provided:
+cd Lab1_HelloEnclave
+make SGX_MODE=SIM
+./app

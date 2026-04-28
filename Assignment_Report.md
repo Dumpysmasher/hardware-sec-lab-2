@@ -95,3 +95,7 @@ Reference output file:
 ## 6) Notes
 - Missing build assets (`Enclave.config.xml`, `Enclave.lds`, signing key) were restored/generated to complete enclave build/sign flow in this environment.
 - Individual required submission logs remain in their assignment-named files.
+
+## 7) Passdown
+- A repo handoff note is included at `submission/PASSDOWN.md`.
+- It captures environment limitations on this machine, SGX hardware prerequisites, and a migration checklist for running on another host.

@@ -1,0 +1,15 @@
+Hardware mode run not completed.
+
+Current status:
+- Lab2 SampleEnclave build/sign in SIM mode succeeded.
+- Runtime in current environment failed with: Illegal instruction (core dumped).
+
+Hardware-mode prerequisites not satisfied in this environment:
+1) SGX-capable hardware + BIOS SGX enabled.
+2) SGX PSW/driver stack installed and active.
+
+Needed once hardware prerequisites are available:
+cd docs/lab_sgx/Lab2_writeEnclave/SampleEnclave
+make clean
+make SGX_MODE=HW
+./secure_rng

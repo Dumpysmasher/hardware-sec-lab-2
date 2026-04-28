@@ -1,0 +1,27 @@
+Commands executed:
+1) Build SGX components from source tree (no system install):
+	- make -C sdk/edger8r/linux -j4
+	- make -C sdk/sign_tool/SignTool -j4
+	- make -C sdk/simulation -j4
+
+2) Build lab in simulation mode using local SGX source tree:
+	- cd docs/lab_sgx/Lab2_writeEnclave/SampleEnclave
+	- SGX_SDK=/home/clanka/projects/hw_sec/labs/lab2/sgx_lab/linux-sgx \
+	  SGX_TRUSTED_LIBRARY_PATH=/home/clanka/projects/hw_sec/labs/lab2/sgx_lab/linux-sgx/lib64 \
+	  SGX_LIBRARY_PATH=/home/clanka/projects/hw_sec/labs/lab2/sgx_lab/linux-sgx/lib64 \
+	  make SGX_MODE=SIM SGX_DEBUG=1
+
+Observed output:
+- LINK => secure_rng
+- LINK => enclave.so
+- SIGN => enclave.signed.so
+
+Runtime command:
+- LD_LIBRARY_PATH=/home/clanka/projects/hw_sec/labs/lab2/sgx_lab/linux-sgx/lib64:$LD_LIBRARY_PATH ./secure_rng
+
+Runtime output:
+- Illegal instruction (core dumped)
+
+Status:
+- Source code implementation is complete and build/sign succeeds.
+- Runtime is blocked by host execution environment (illegal instruction on this machine).
